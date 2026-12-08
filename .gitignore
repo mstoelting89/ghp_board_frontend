@@ -21,3 +21,6 @@ pnpm-debug.log*
 *.njsproj
 *.sln
 *.sw?
+
+# Roh-Export der alten Datenbank (enthält personenbezogene Daten) – nie committen
+JSON_Stand_*/

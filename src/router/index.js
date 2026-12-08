@@ -1,9 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import Home from '../views/Home.vue'
-import Satzung from "@/components/sites/Satzung";
-import Impressum from "@/components/sites/Impressum";
-import Login from "@/components/sites/Login";
-import Dashboard from "@/components/members/Dashboard";
+import Satzung from "@/components/sites/Satzung.vue";
+import Impressum from "@/components/sites/Impressum.vue";
 
 const routes = [
   {
@@ -21,29 +19,15 @@ const routes = [
     name: 'Impressum',
     component: Impressum
   },
+  // Login und Mitgliederbereich gibt es ohne Backend nicht mehr – alte Links und unbekannte Pfade landen auf der Startseite
   {
-    path: '/login',
-    name: 'Login',
-    component: Login
-  },
-  {
-    path: '/dashboard',
-    name: 'Dashboard',
-    component: Dashboard,
-    beforeEnter: (to, from, next) => {
-      const token = localStorage.getItem('token');
-
-      if (token && token !== "null") {
-        next()
-      } else {
-        next('/login');
-      }
-    }
+    path: '/:pathMatch(.*)*',
+    redirect: '/'
   }
 ]
 
 const router = createRouter({
-  history: createWebHistory(process.env.BASE_URL),
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes,
   scrollBehavior() {
     document.getElementById('app').scrollIntoView({ behavior: 'smooth' });

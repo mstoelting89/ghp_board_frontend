@@ -2,18 +2,8 @@
   <div class="navigation">
     <nav class="navbar navbar-expand-lg navbar-light">
       <div class="container-fluid">
-        <MessageModal
-            :showModalValue=showModalValue
-            :message=modalMessage
-            :error=errorValue
-            :success=successValue
-        />
-        <div class="spinner-contact-mail hidden">
-          <font-awesome-icon class="spinner-icon" icon="circle-notch" />
-        </div>
 
-        <UserMenu />
-        <div class="sidebar-buttons" v-if="currentRouteName !== 'Dashboard'">
+        <div class="sidebar-buttons">
           <ul class="navbar-nav">
             <li @click="handleToggle('apply')" class="nav-item">
               Bewerben
@@ -32,14 +22,6 @@
                 Du möchtest dich für ein Instrument bewerben?<br>
                 Dann schreib uns einfach eine Nachricht an <a href="mailto:vorstand@guitarheartsproject.de">vorstand@guitarheartsproject.de</a>
               </div>
-              <!--
-              <div class="contact-form">
-                <input class="form-control" placeholder="Name" v-model="firstName">
-                <input class="form-control" placeholder="Vorname" v-model="lastName">
-                <input class="form-control" placeholder="E-Mail Adresse" v-model="email">
-                <textarea placeholder="Nachricht" cols="30" rows="8" v-model="applyText"></textarea>
-                <button class="btn btn-primary" @click="sendApplyForm">Absenden</button>
-              </div>-->
             </div>
           </div>
         </Transition>
@@ -67,96 +49,30 @@
 </template>
 
 <script>
-import UserMenu from "@/components/members/container/user/UserMenu";
-import {mapActions, mapGetters} from "vuex";
-import MessageModal from "@/components/members/container/MessageModal";
 export default {
   name: "Navigation",
   data() {
     return {
       applyIsActive: false,
-      donateIsActive: false,
-      show: false,
-      firstName: '',
-      lastName: '',
-      email: '',
-      applyText: '',
-      showModalValue: false,
-      modalMessage: '',
-      errorValue: false,
-      successValue: false
-    }
-  },
-  components: {MessageModal, UserMenu} ,
-  computed: {
-    ...mapGetters(['getContactMessage']),
-    currentRouteName() {
-      return this.$route.name;
-    }
-  },
-  watch: {
-    getContactMessage(newVal) {
-      this.showModalValue = true;
-      this.modalMessage = newVal;
-      this.errorValue = false;
-      this.successValue = true;
-      this.hideContactLoadingSpinner();
-
-      setTimeout(() => {
-        this.showModalValue = false;
-      }, 3000);
+      donateIsActive: false
     }
   },
   methods: {
-    ...mapActions(['sendContactMail']),
     handleToggle(value) {
-
-      if(value === 'apply') {
+      if (value === 'apply') {
         this.applyIsActive = !this.applyIsActive;
         if (this.donateIsActive) {
           this.donateIsActive = false;
         }
       }
 
-      if(value === 'donate') {
+      if (value === 'donate') {
         this.donateIsActive = !this.donateIsActive;
-        if(this.applyIsActive) {
+        if (this.applyIsActive) {
           this.applyIsActive = false;
         }
       }
-    },
-    sendApplyForm() {
-      if (this.firstName !== '' && this.lastName !== '' && this.email !== '' && this.applyText !== '') {
-        let data = {
-          'firstName': this.firstName,
-          'lastName': this.lastName,
-          'email': this.email,
-          'message': this.applyText
-        }
-        this.showContactLoadingSpinner();
-        this.sendContactMail(data);
-        this.applyIsActive = false;
-      } else {
-
-        this.showModalValue = true;
-        this.modalMessage = 'Bitte fülle alle Felder aus';
-        this.errorValue = true;
-        this.successValue = false;
-
-        setTimeout(() => {
-          this.showModalValue = false;
-        }, 3000);
-      }
-    },
-    showContactLoadingSpinner() {
-      let spinner = document.querySelector('.spinner-contact-mail');
-      spinner.classList.remove('hidden');
-    },
-    hideContactLoadingSpinner() {
-      let spinner = document.querySelector('.spinner-contact-mail');
-      spinner.classList.add('hidden');
     }
-
   }
 }
 </script>

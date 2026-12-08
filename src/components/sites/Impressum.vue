@@ -46,15 +46,15 @@
     <br>
     Wir entwickeln die Inhalte
   </div>
-  <Footer />
+  <SiteFooter />
 </template>
 
 <script>
-import SliderSmall from "@/components/landing-page/SliderSmall";
-import Footer from "@/components/Footer";
+import SliderSmall from "@/components/landing-page/SliderSmall.vue";
+import SiteFooter from "@/components/SiteFooter.vue";
 export default {
   name: "Impressum",
-  components: {Footer, SliderSmall}
+  components: {SiteFooter, SliderSmall}
 }
 </script>
 

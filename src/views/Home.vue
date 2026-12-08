@@ -15,7 +15,7 @@
           :class="{'fadein-left': true, 'fadein': true}"
           textCardFirstWord="Wie"
           textCardTitle="bewerbe ich mich auf ein Instrument vom Guitar Hearts Project?"
-          :textCardImgSource="require('@/assets/images/BilderLars/IMG_20150318_174532_HDR_zugeschnitten_small.png')"
+          :textCardImgSource="textCardImageApply"
       >
         Klicke auf die Schaltfläche "Bewerben" oben auf dieser Website. So bekommst du einen direkten Kontakt zu uns. Schreibe uns eine Nachricht, in welcher du uns erzählst, warum genau DU eines unserer Instrumente bekommen solltest.
         Erzähl uns von deiner Leidenschaft zur Musik und natürlich auch ein bisschen was über dich.
@@ -27,7 +27,7 @@
           :class="{'fadein-right': true, 'fadein': true}"
           textCardFirstWord="Welches"
           textCardTitle="Ziel verfolgt das Guitar Hearts Project?"
-          :textCardImgSource="require('@/assets/images/BilderLars/IMG_20190323_125518_small.png')"
+          :textCardImgSource="textCardImageGoal"
       >
         Wir bekamen den Namen Guitar Hearts Project und organisieren uns seit April 2017 als eingetragener gemeinnütziger Verein. Wir sammeln nun offiziell nicht mehr benötigte Gitarren, E-Bässe, sowie Amps und Equipment, richten diese in Eigenleistung wieder her und spenden die Instrumente an gemeinnützige Organisationen, Schulen, soziale Projekte und bedürftige Privatpersonen. Schon in den ersten Wochen bekamen wir knapp zwei Dutzend Instrumente und Equipment gespendet.
       </TextCard>
@@ -54,25 +54,27 @@
     </div>
   </div>
 
-  <Footer />
+  <SiteFooter />
 </template>
 
 <script>
 // @ is an alias to /src
-import Slider from "@/components/landing-page/Slider";
-import IntroText from "@/components/landing-page/IntroText";
-import TextCard from "@/components/landing-page/TextCard";
-import TextElement from "@/components/landing-page/TextElement";
-import Footer from "@/components/Footer";
-import Blog from "@/components/members/container/blog/Blog";
-import Instruments from "@/components/members/container/instruments/Instruments";
+import Slider from "@/components/landing-page/Slider.vue";
+import IntroText from "@/components/landing-page/IntroText.vue";
+import TextCard from "@/components/landing-page/TextCard.vue";
+import TextElement from "@/components/landing-page/TextElement.vue";
+import SiteFooter from "@/components/SiteFooter.vue";
+import Blog from "@/components/landing-page/Blog.vue";
+import Instruments from "@/components/landing-page/Instruments.vue";
+import textCardImageApply from "@/assets/images/BilderLars/IMG_20150318_174532_HDR_zugeschnitten_small.png";
+import textCardImageGoal from "@/assets/images/BilderLars/IMG_20190323_125518_small.png";
 
 export default {
   name: 'Home',
   components: {
     Instruments,
     Blog,
-    Footer,
+    SiteFooter,
     TextElement,
     TextCard,
     IntroText,
@@ -81,7 +83,8 @@ export default {
   data() {
     return {
       positionData: [],
-      amazonPart: ''
+      textCardImageApply,
+      textCardImageGoal
     }
   },
   mounted() {
@@ -175,6 +178,10 @@ export default {
   }
   .mb-6 {
     margin-bottom: 6rem;
+  }
+  /* FontAwesome 6 setzt für Inline-SVGs box-sizing: content-box – die alte Darstellung basierte auf Bootstraps border-box */
+  .social-media .facebook, .social-media .instagram, .social-media .whatsapp {
+    box-sizing: border-box;
   }
   .social-media {
     position: fixed;

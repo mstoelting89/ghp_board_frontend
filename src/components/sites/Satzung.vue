@@ -118,15 +118,15 @@
     Bornich, den 26.02.2016
 
   </div>
-  <Footer />
+  <SiteFooter />
 </template>
 
 <script>
-import SliderSmall from "@/components/landing-page/SliderSmall";
-import Footer from "@/components/Footer";
+import SliderSmall from "@/components/landing-page/SliderSmall.vue";
+import SiteFooter from "@/components/SiteFooter.vue";
 export default {
   name: "Satzung",
-  components: {Footer, SliderSmall}
+  components: {SiteFooter, SliderSmall}
 }
 </script>
 
