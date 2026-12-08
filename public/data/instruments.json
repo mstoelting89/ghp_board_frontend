@@ -1,0 +1,178 @@
+[
+  {
+    "id": 30,
+    "instrumentDate": "2023-02-09T00:00:00",
+    "instrumentTitle": "Line 6 Spider IV 15",
+    "instrumentImage": "/upload/images/6FFbTHf2.jpeg",
+    "donator": "Dennis",
+    "taken": true
+  },
+  {
+    "id": 8,
+    "instrumentDate": "2022-12-06T00:00:00",
+    "instrumentTitle": "Harley Benton Telecaster",
+    "instrumentImage": "/upload/images/Y6Xph1jM.jpg",
+    "donator": "Manuela",
+    "taken": false
+  },
+  {
+    "id": 28,
+    "instrumentDate": "2022-11-01T00:00:00",
+    "instrumentTitle": "VGS Eruption Pro Ravenblood",
+    "instrumentImage": "/upload/images/YQtRLxpD.jpg",
+    "donator": "Frank",
+    "taken": true
+  },
+  {
+    "id": 27,
+    "instrumentDate": "2022-10-01T00:00:00",
+    "instrumentTitle": "Fender Nashville Telecaster \"Natur\"",
+    "instrumentImage": "/upload/images/VQViYJul.jpg",
+    "donator": "Mario",
+    "taken": false
+  },
+  {
+    "id": 26,
+    "instrumentDate": "2022-09-01T00:00:00",
+    "instrumentTitle": "Gibson Les Paul ",
+    "instrumentImage": "/upload/images/NCJa5mqF.jpg",
+    "donator": "Kirsten",
+    "taken": false
+  },
+  {
+    "id": 29,
+    "instrumentDate": "2022-09-01T00:00:00",
+    "instrumentTitle": "Jet City 333 Vollröhre Topteil + Marshall 4x12 Cab",
+    "instrumentImage": "/upload/images/ajnZ7FZk.jpg",
+    "donator": "Kirsten",
+    "taken": true
+  },
+  {
+    "id": 15,
+    "instrumentDate": "2020-11-01T00:00:00",
+    "instrumentTitle": "Aria Pro HSS",
+    "instrumentImage": "/upload/images/yh4ygRqv.jpg",
+    "donator": "anonym",
+    "taken": true
+  },
+  {
+    "id": 24,
+    "instrumentDate": "2020-10-01T00:00:00",
+    "instrumentTitle": "G&L Custom Stratocaster",
+    "instrumentImage": "/upload/images/FlCoq6mj.jpg",
+    "donator": "Horst - Gitarre ist wieder zurück",
+    "taken": false
+  },
+  {
+    "id": 14,
+    "instrumentDate": "2020-06-01T00:00:00",
+    "instrumentTitle": "Squier HSS Stratocaster",
+    "instrumentImage": "/upload/images/5HHKEKgw.jpg",
+    "donator": "anonym",
+    "taken": true
+  },
+  {
+    "id": 11,
+    "instrumentDate": "2020-05-01T00:00:00",
+    "instrumentTitle": "\"PRS Style\"",
+    "instrumentImage": "/upload/images/Jk6xZdCB.jpg",
+    "donator": "Jonas",
+    "taken": true
+  },
+  {
+    "id": 23,
+    "instrumentDate": "2019-10-01T00:00:00",
+    "instrumentTitle": "Fender \"Custom\" Stratocaster",
+    "instrumentImage": "/upload/images/LSTBjxRH.jpg",
+    "donator": "Mihai",
+    "taken": true
+  },
+  {
+    "id": 12,
+    "instrumentDate": "2019-05-03T00:00:00",
+    "instrumentTitle": "Ibanez Bass",
+    "instrumentImage": "/upload/images/JJMQ8d2P.jpg",
+    "donator": "anonym",
+    "taken": true
+  },
+  {
+    "id": 13,
+    "instrumentDate": "2019-05-03T00:00:00",
+    "instrumentTitle": "Jack & Danny ES",
+    "instrumentImage": "/upload/images/OjnPcNm6.jpg",
+    "donator": "anonym",
+    "taken": true
+  },
+  {
+    "id": 10,
+    "instrumentDate": "2018-12-01T00:00:00",
+    "instrumentTitle": "Samick Telecaster",
+    "instrumentImage": "/upload/images/xUSv4tpi.JPG",
+    "donator": "\"Blues Tom\"",
+    "taken": true
+  },
+  {
+    "id": 19,
+    "instrumentDate": "2018-11-01T00:00:00",
+    "instrumentTitle": "Custom Telecaster II",
+    "instrumentImage": "/upload/images/7PwHF5Wz.jpg",
+    "donator": "Lars",
+    "taken": true
+  },
+  {
+    "id": 21,
+    "instrumentDate": "2018-11-01T00:00:00",
+    "instrumentTitle": "Fender \"Tom DeLonge\" Stratocaster",
+    "instrumentImage": "/upload/images/dbgluGI5.jpg",
+    "donator": "anonym",
+    "taken": true
+  },
+  {
+    "id": 22,
+    "instrumentDate": "2018-11-01T00:00:00",
+    "instrumentTitle": "Kawaii Aquarius \"Custom\"",
+    "instrumentImage": "/upload/images/PCZerSn2.jpg",
+    "donator": "anonym",
+    "taken": true
+  },
+  {
+    "id": 17,
+    "instrumentDate": "2018-08-13T00:00:00",
+    "instrumentTitle": "Aria Pro II Thorsound",
+    "instrumentImage": "/upload/images/2Tk1Fy6f.jpg",
+    "donator": "anonym",
+    "taken": true
+  },
+  {
+    "id": 16,
+    "instrumentDate": "2018-05-01T00:00:00",
+    "instrumentTitle": "\"Custom\" Telecaster",
+    "instrumentImage": "/upload/images/fmgQnoJU.jpg",
+    "donator": "Lars",
+    "taken": true
+  },
+  {
+    "id": 18,
+    "instrumentDate": "2018-05-01T00:00:00",
+    "instrumentTitle": "Squier Stratocaster",
+    "instrumentImage": "/upload/images/jppIXTDs.jpg",
+    "donator": "anonym",
+    "taken": true
+  },
+  {
+    "id": 25,
+    "instrumentDate": "2017-09-08T00:00:00",
+    "instrumentTitle": "Squier Bronco Bass",
+    "instrumentImage": "/upload/images/gJoE3xGg.jpg",
+    "donator": "anonym",
+    "taken": true
+  },
+  {
+    "id": 20,
+    "instrumentDate": "2016-11-01T00:00:00",
+    "instrumentTitle": "Line 6 by Bogner HD 100 Topteil",
+    "instrumentImage": "/upload/images/GnnngQB8.jpg",
+    "donator": "anonym",
+    "taken": true
+  }
+]
