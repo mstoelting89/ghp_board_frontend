@@ -1,15 +1,10 @@
 <template>
-  <div class="intro-text row">
-    <div class="col-sm-12 col-md-12 col-lg-4 flex align-self-center intro-title-main">
-      <div class="first-word">
-        {{ introTextFirstWord }}
-      </div>
-      <div>
-        {{ introTextTitle }}
-      </div>
-
-    </div>
-    <div class="col-sm-12 col-md-12 col-lg-8 intro-text-main">
+  <div class="intro">
+    <h2 class="intro__title ghp-title">
+      <span class="first-word">{{ introTextFirstWord }}</span>
+      <span class="intro__title-rest">{{ introTextTitle }}</span>
+    </h2>
+    <div class="intro__text ghp-lead">
       <slot />
     </div>
   </div>
@@ -18,28 +13,31 @@
 <script>
 export default {
   name: "IntroText",
-  props: [
-      'introTextTitle',
-      'introTextFirstWord'
-  ]
+  props: ['introTextFirstWord', 'introTextTitle']
 }
 </script>
 
 <style scoped>
-  .intro-title-main {
-    text-align: left;
-    font-size: 2rem;
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: start;
+  text-align: left;
+}
+.intro__title .first-word,
+.intro__title-rest {
+  display: block;
+}
+.intro__title-rest {
+  font-weight: 400;
+}
+.intro__text :deep(p:last-child) {
+  margin-bottom: 0;
+}
+@media (max-width: 991.98px) {
+  .intro {
+    grid-template-columns: 1fr;
   }
-  .intro-text {
-    display: flex;
-    margin-top: 50px;
-    margin-bottom: 50px;
-  }
-  .intro-text-main {
-    text-align: left;
-  }
-  .first-word {
-    font-weight: 600;
-    color: #a21d21;
-  }
+}
 </style>

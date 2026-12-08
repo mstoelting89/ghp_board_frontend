@@ -1,105 +1,199 @@
 <template>
-  <div class="footer row">
-    <div class="col-lg-4 col-sm-12 col-xs-12 sub-text-footer pt-3 pb-3">
-      The Guitar Hearts Project e.V.<br>
-      vorstand@guitarheartsproject.de <br>
-      Langgasse 17, 56348 Bornich, Germany<br>
-      <br>
-      ©2020 The Guitar Hearts Project e.V.
-    </div>
-    <div class="col-lg-6 col-sm-12 col-xs-12 partners pt-3 pb-3">
-      <div id="partnerCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
-        <div class="carousel-inner">
-          <div class="carousel-item active">
-            <a href="https://www.cordial-cables.com" target="_blank">
-              <img src="@/assets/images/partner/IMG_20200219_091315_880.jpg" class="d-block" height="150" alt="cordial">
+  <footer class="site-footer">
+    <div class="ghp-container site-footer__grid">
+      <div class="site-footer__col">
+        <img class="site-footer__logo" src="@/assets/images/BilderLars/1548x1026.png" alt="The Guitar Hearts Project" />
+        <address class="site-footer__address">
+          {{ address.name }}<br>
+          {{ address.street }}, {{ address.city }}, {{ address.country }}<br>
+          <a :href="`mailto:${contactEmail}`">{{ contactEmail }}</a>
+        </address>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">Unsere Partner</h2>
+        <ul class="partners">
+          <li v-for="partner in partners" :key="partner.url">
+            <a :href="partner.url" target="_blank" rel="noopener" :title="partner.name">
+              <img :src="partner.logo" :alt="partner.name" :class="{ 'is-fill': partner.fill }" loading="lazy" />
             </a>
-          </div>
-          <div class="carousel-item">
-            <a href="https://www.kma-machines.com" target="_blank">
-              <img src="@/assets/images/partner/KMA_LOGO.jpg" class="d-block" height="150" alt="kma">
-            </a>
-          </div>
-          <div class="carousel-item">
-            <a href="https://www.vip-guitar.de" target="_blank">
-              <img src="@/assets/images/partner/124285556_384635166235082_8949292051946795198_n.jpg" class="d-block" height="150" alt="vip-guitar">
-            </a>
-          </div>
-          <div class="carousel-item">
-            <a href="https://www.meinemusikschule.net" target="_blank">
-              <img src="@/assets/images/partner/IMG_2540.jpg" class="d-block " height="150" alt="meine-musikschule">
-            </a>
-          </div>
-          <div class="carousel-item">
-            <a href="https://www.meingitarrenkurs.de" target="_blank">
-              <img src="@/assets/images/partner/IMG_2541.jpg" class="d-block " height="150" alt="mein-gitarrenkurs">
-            </a>
-          </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">Verein</h2>
+        <ul class="site-footer__links">
+          <li><router-link to="/satzung">Satzung</router-link></li>
+          <li><router-link to="/impressum">Impressum</router-link></li>
+          <li><a :href="`mailto:${contactEmail}`">Kontakt</a></li>
+        </ul>
+        <div class="site-footer__social">
+          <a
+              v-for="link in socialLinks"
+              :key="link.name"
+              :href="link.url"
+              target="_blank"
+              rel="noopener"
+              :aria-label="link.name"
+              :title="link.name"
+          >
+            <font-awesome-icon :icon="link.icon" />
+          </a>
         </div>
       </div>
     </div>
-    <div class="col-lg-2 col-sm-12 col-xs-12 secondary-menu pt-3 pb-3">
-      <router-link to="/satzung">Satzung</router-link><br>
-      <router-link to="/impressum">Impressum</router-link><br>
-      <span class="contact" data-bs-toggle="modal" data-bs-target="#contact">Kontakt</span>
+
+    <div class="site-footer__bottom">
+      <div class="ghp-container">
+        ©2020 The Guitar Hearts Project e.V.
+      </div>
     </div>
-    <ContactModal />
-  </div>
+  </footer>
 </template>
 
 <script>
-import ContactModal from "@/components/ContactModal.vue";
+import { address, contactEmail, socialLinks } from "@/config/site";
+import cordial from "@/assets/images/partner/IMG_20200219_091315_880.jpg";
+import kma from "@/assets/images/partner/KMA_LOGO.jpg";
+import vipGuitar from "@/assets/images/partner/124285556_384635166235082_8949292051946795198_n.jpg";
+import meineMusikschule from "@/assets/images/partner/IMG_2540.jpg";
+import meinGitarrenkurs from "@/assets/images/partner/IMG_2541.jpg";
+
 export default {
   name: "SiteFooter",
-  components: {ContactModal}
+  data() {
+    return {
+      address,
+      contactEmail,
+      socialLinks,
+      partners: [
+        { name: 'Cordial Cables', url: 'https://www.cordial-cables.com', logo: cordial },
+        { name: 'KMA Machines', url: 'https://www.kma-machines.com', logo: kma },
+        { name: 'VIP Guitar', url: 'https://www.vip-guitar.de', logo: vipGuitar },
+        { name: 'Meine Musikschule', url: 'https://www.meinemusikschule.net', logo: meineMusikschule },
+        { name: 'Mein Gitarrenkurs', url: 'https://www.meingitarrenkurs.de', logo: meinGitarrenkurs, fill: true }
+      ]
+    }
+  }
 }
 </script>
 
 <style scoped>
-.footer {
-  display:flex;
-  background-color: #000000;
-  color: #ffffff;
+.site-footer {
+  background: #141414;
+  color: rgba(255, 255, 255, .78);
+  text-align: left;
+  font-size: .95rem;
+}
+.site-footer a {
+  color: #fff;
+  text-decoration: none;
+}
+.site-footer a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, .8fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  padding-block: clamp(3rem, 6vw, 4.5rem);
+}
+.site-footer__logo {
+  width: 11rem;
+  height: auto;
+  padding: .75rem 1rem;
+  background: #fff;
+  border-radius: var(--ghp-radius-sm);
+  margin-bottom: 1.25rem;
+}
+.site-footer__address {
+  font-style: normal;
+  line-height: 1.8;
+  margin: 0;
+}
+.site-footer__heading {
+  color: #fff;
+  font-size: .8rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  margin-bottom: 1.1rem;
+}
+.partners {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: .75rem;
+  list-style: none;
   margin: 0;
   padding: 0;
 }
-.sub-text-footer {
-  text-align: left;
-  padding-left: 20px;
+.partners a {
+  display: block;
+  height: 5rem;
+  overflow: hidden;
+  padding: .5rem;
+  background: #fff;
+  border-radius: var(--ghp-radius-sm);
+  transition: transform .2s ease, box-shadow .2s ease;
 }
-.secondary-menu {
-  text-align: right;
-  padding-right: 20px;
+.partners a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .35);
 }
-.secondary-menu a {
-  text-decoration: none;
-  color: #fff;
+.partners img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
-.partnerCarousel img {
-  max-height: 50px;
-  width: auto;
+/* Logo-Datei mit viel Weißraum: Kachel ausfüllen statt einpassen */
+.partners img.is-fill {
+  object-fit: cover;
 }
-.carousel-item-next, .carousel-item-prev, .carousel-item.active {
+.site-footer__links {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  line-height: 2.1;
+  font-size: 1rem;
+}
+.site-footer__social {
   display: flex;
-  justify-content: center;
+  gap: .6rem;
 }
-.contact {
-  cursor: pointer;
+.site-footer__social a {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .1);
+  font-size: 1.1rem;
+  transition: background-color .2s ease;
 }
-/*mobile*/
-@media only screen and (max-width: 992px) {
-  .footer {
-    margin-right: 0;
+.site-footer__social a:hover {
+  background: var(--ghp-red);
+  text-decoration: none;
+}
+.site-footer__bottom {
+  border-top: 1px solid rgba(255, 255, 255, .1);
+  padding-block: 1.25rem;
+  font-size: .85rem;
+  color: rgba(255, 255, 255, .55);
+}
+@media (max-width: 991.98px) {
+  .site-footer__grid {
+    grid-template-columns: 1fr 1fr;
   }
-  .secondary-menu {
-    text-align: left;
-    padding-left: 20px;
+  .site-footer__grid > :nth-child(2) {
+    grid-column: 1 / -1;
+    order: 3;
   }
-  .carousel-item a img {
-    max-width: 90%;
-  }
-  .partners {
-    padding-left: 20px;
+}
+@media (max-width: 575.98px) {
+  .site-footer__grid {
+    grid-template-columns: 1fr;
   }
 }
 </style>

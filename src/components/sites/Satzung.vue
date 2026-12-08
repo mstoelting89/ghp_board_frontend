@@ -1,15 +1,15 @@
 <template>
-  <SliderSmall sliderSmallTitle="Guitar Hearts - Satzung" />
-  <div class="content mt-5 mb-5">
-    <h2>Satzung</h2>
-    <h4>§ 1. Name und Sitz</h4>
+  <SliderSmall sliderSmallTitle="Satzung" />
+  <section class="ghp-section">
+  <div class="ghp-container legal">
+    <h2>§ 1. Name und Sitz</h2>
     <ol>
       <li>Der Verein führt den Namen „The Guitar Hearts Project e.V.“</li>
       <li>Er soll in das Vereinsregister eingetragen werden und führt danach den Zusatz „e.V.“</li>
       <li>Der Sitz des Vereins ist 56348 Bornich</li>
     </ol>
 
-    <h4>§ 2. Zweck</h4>
+    <h2>§ 2. Zweck</h2>
     <ol>
       <li>
         Zweck des Vereins ist die Förderung von Kunst und Kultur durch ideelle und finanzielle Förderung anderer steuerbegünstigter Körperschaften und von Körperschaften des öffentlichen Rechts.
@@ -25,7 +25,7 @@
       </li>
     </ol>
 
-    <h4>§3. Mitgliedschaft</h4>
+    <h2>§3. Mitgliedschaft</h2>
     <ol>
       <li>
         Mitglied des Vereins kann jede natürliche Person werden.
@@ -53,7 +53,7 @@
       </li>
     </ol>
 
-    <h4>§4. Vorstand</h4>
+    <h2>§4. Vorstand</h2>
     <ol>
       <li>
         Der Gesamtvorstand des Vereins besteht aus dem
@@ -80,7 +80,7 @@
       </li>
     </ol>
 
-    <h4>§5 Mitgliederversammlung</h4>
+    <h2>§5 Mitgliederversammlung</h2>
     <ol>
       <li>
         Die ordentliche Mitgliederversammlung findet einmal jährlich statt. Außerdem muss eine Mitgliederversammlung einberufen werden, wenn das Interesse des Vereins es erfordert oder wenn mindestens 5/10 der Mitglieder die Einberufung schriftlich, unter Angabe des Zwecks und der Gründe, es verlangt.
@@ -105,7 +105,7 @@
       </li>
     </ol>
 
-    <h4>§6 Auflösung, Anfall des Vereinsvermögens</h4>
+    <h2>§6 Auflösung, Anfall des Vereinsvermögens</h2>
     <ol>
       <li>
         Zur Auflösung des Vereins ist eine Mehrheit von 4/5 der abgegebenen gültigen Stimmen erforderlich.
@@ -118,22 +118,14 @@
     Bornich, den 26.02.2016
 
   </div>
-  <SiteFooter />
+  </section>
 </template>
 
 <script>
 import SliderSmall from "@/components/landing-page/SliderSmall.vue";
-import SiteFooter from "@/components/SiteFooter.vue";
 export default {
   name: "Satzung",
-  components: {SiteFooter, SliderSmall}
+  components: { SliderSmall }
 }
 </script>
 
-<style scoped>
-.content {
-  margin-left: 10vw;
-  margin-right: 10vw;
-  text-align: left;
-}
-</style>

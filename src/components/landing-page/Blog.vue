@@ -1,66 +1,78 @@
 <template>
-  <div class="col-12 col-md-12 col-lg-12 ghp-container">
-    <div class="page-header">
-      <h2><span class="first-word">Guitar</span> Hearts Blog</h2>
-    </div>
-    <div class="blog-list">
-      <div class="blog-item" v-for="blogItem in blogArray" v-bind:key="blogItem.id">
-        <div class="admin-buttons">
-          <div class="buttons">
-            <div class="update-blog">
-            </div>
-            <div class="delete-blog">
-            </div>
-          </div>
+  <CardTrack label="Blogbeiträge" :count="blogArray.length">
+    <template #header>
+      <span class="ghp-eyebrow">Neues aus dem Verein</span>
+      <h2 class="ghp-title"><span class="first-word">Guitar</span> Hearts Blog</h2>
+    </template>
+
+    <article v-for="blogItem in blogArray" :key="blogItem.id" class="blog-card" role="listitem">
+      <button
+          type="button"
+          class="blog-card__button"
+          data-bs-toggle="modal"
+          data-bs-target="#showBlog"
+          @click="getDetailBlog(blogItem.id)"
+      >
+        <div class="blog-card__image" :class="{ 'is-placeholder': !blogItem.image }">
+          <img :src="blogItem.image || placeholderImage" alt="" loading="lazy" />
+          <span v-if="blogItem.hasVideo" class="blog-card__badge">Video</span>
         </div>
-        <div class="blog-teaser-image">
-          <img v-if="setImagePath(blogItem.blogImages) !== false" class="previewImage" :src="setImagePath(blogItem.blogImages)" />
-          <img v-else src="@/assets/images/BilderLars/1428062250527.png" />
+        <div class="blog-card__body">
+          <time class="blog-card__date" :datetime="blogItem.isoDate">{{ blogItem.blogDate }}</time>
+          <h3 class="blog-card__title" v-html="blogItem.blogTitle"></h3>
+          <p class="blog-card__excerpt">{{ blogItem.excerpt }}</p>
+          <span class="blog-card__more">Weiterlesen <font-awesome-icon icon="arrow-right" /></span>
         </div>
-        <div class="blog-teaser-content col-md-12">
-          <div class="blog-teaser-header" v-html="blogItem.blogTitle">
-          </div>
-          <div class="blog-teaser-date" v-html="blogItem.blogDate">
-          </div>
-          <div class="blog-teaser-text" v-html="blogItem.blogText">
-          </div>
-        </div>
-        <div class="blog-teaser-further-link">
-          <span @click="getDetailBlog(blogItem.id)" data-bs-toggle="modal" data-bs-target="#showBlog">Weiterlesen</span>
-        </div>
-      </div>
-    </div>
-  </div>
-  <BlogShowModal
-    :blogDetail="blogDetail"
-  />
+      </button>
+    </article>
+  </CardTrack>
+
+  <BlogShowModal :blogDetail="blogDetail" @closed="blogDetail = {}" />
 </template>
 
 <script>
 import { mapState, mapActions } from "pinia";
 import { useBlogStore } from "@/stores/blog";
 import BlogShowModal from "@/components/landing-page/BlogShowModal.vue";
+import CardTrack from "@/components/landing-page/CardTrack.vue";
+import placeholderImage from "@/assets/images/BilderLars/1428062250527.png";
+
+const dateFormat = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+
+/** HTML eines Beitrags in reinen Text für die Vorschau umwandeln */
+function toPlainText(html) {
+  // Absatz- und Zeilenumbrüche durch Leerzeichen ersetzen, damit Wörter nicht zusammenkleben
+  const spaced = html.replace(/<\/(p|div|li|h\d)>|<br\s*\/?>/gi, '$& ');
+  const doc = new DOMParser().parseFromString(spaced, 'text/html');
+  return (doc.body.textContent || '').replace(/\s+/g, ' ').trim();
+}
 
 export default {
   name: "Blog",
-  components: {BlogShowModal},
+  components: { BlogShowModal, CardTrack },
   data() {
     return {
-      blogDetail: {}
+      blogDetail: {},
+      placeholderImage
     };
   },
   computed: {
     ...mapState(useBlogStore, ['blogPosts']),
     blogArray() {
       return this.blogPosts.map((item) => {
-        const date = new Date(item.blogDate);
+        const hasVideo = /<iframe/i.test(item.blogText);
+        const text = toPlainText(item.blogText);
         return {
           id: item.id,
-          blogDate: ("0" + date.getDate()).slice(-2) + "." + ("0" + (date.getMonth() + 1)).slice(-2) + "." + date.getFullYear(),
+          isoDate: item.blogDate,
+          blogDate: dateFormat.format(new Date(item.blogDate)),
           blogText: item.blogText,
           blogTitle: item.blogTitle,
           blogAuthor: item.blogAuthor,
-          blogImages: item.blogImages
+          blogImages: item.blogImages,
+          image: item.blogImages.length > 0 ? item.blogImages[0].url : null,
+          hasVideo,
+          excerpt: text.length > 20 ? text : (hasVideo ? 'Schau dir das Video zu diesem Beitrag an.' : text)
         };
       });
     }
@@ -72,131 +84,112 @@ export default {
     ...mapActions(useBlogStore, ['loadBlogPosts']),
     getDetailBlog(id) {
       this.blogDetail = this.blogArray.find(item => item.id === id);
-    },
-    setImagePath(images) {
-      return images.length > 0 ? images[0].url : false;
     }
   }
 }
 </script>
 
 <style scoped>
-.first-word {
-  font-weight: 600;
-  color: #a21d21;
-}
-.ghp-container {
-  background-color: #fff;
-  height: 80vh;
-  border-radius: 5px;
-}
-.page-header {
-  margin-top: 10px;
+.blog-card {
   display: flex;
-  justify-content: space-between;
 }
-.add-icon {
-  font-size: 35px;
-  color: #a21d21;
+.blog-card__button {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: var(--ghp-surface);
+  border-radius: var(--ghp-radius);
+  box-shadow: var(--ghp-shadow);
+  overflow: hidden;
   cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s ease;
 }
-.blog-list {
-  display: flex;
-  scrollbar-color:#a21d21 #000;
-  margin: 0;
-  overflow-x: scroll;
-  overflow-y: hidden;
-  padding-top: 3rem;
-  padding-bottom: 3rem;
-  color: #000;
+.blog-card__button:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ghp-shadow-hover);
 }
-.blog-item {
-  min-width: 20rem;
-  max-width: 20rem;
-  min-height: 35rem;
-  max-height: 35rem;
-  box-shadow: -5px 1px 5px 0px #000;
-  padding: 1rem;
-  border-radius: 16px;
-  background-color: #fff;
-  transition: .2s;
-  margin-bottom: 0.5rem;
-  margin-left: 8px;
-}
-.blog-item:hover {
-  margin-right: 40px;
-  margin-left: 40px;
-  transform: scale(1.1);
-}
-.blog-teaser-image {
-  max-height: 200px;
-  min-height: 200px;
-}
-.blog-teaser-image img {
-  border-radius: 6px;
-  max-width: 250px;
-  max-height: 185px;
-}
-.blog-teaser-header {
-  text-align: center;
-  height: 5rem;
-  font-size: 18px;
-  color: #a21d21;
-  font-weight: bold;
-}
-.blog-teaser-date {
-  font-size: 12px;
-  text-align: left;
-}
-.blog-teaser-text {
-  text-align: left;
-  min-height: 150px;
-  max-height: 150px;
+.blog-card__image {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--ghp-surface-alt);
   overflow: hidden;
 }
-.blog-teaser-further-link {
-  cursor: pointer;
-  text-align: left;
-  font-size: 16px;
-  font-weight: bold;
-  color: #a21d21;
+.blog-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  display: block;
+  transition: transform .5s ease;
 }
-.admin-buttons {
+.blog-card__button:hover .blog-card__image img {
+  transform: scale(1.04);
+}
+.blog-card__image.is-placeholder img {
+  object-fit: contain;
+  padding: 1.25rem;
+}
+.blog-card__badge {
+  position: absolute;
+  top: .75rem;
+  left: .75rem;
+  padding: .2rem .65rem;
+  border-radius: 999px;
+  background: var(--ghp-red);
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 700;
+}
+.blog-card__body {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.25rem 1.4rem 1.4rem;
 }
-.admin-buttons .buttons {
-  display: flex;
+.blog-card__date {
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--ghp-muted);
+  margin-bottom: .35rem;
 }
-.admin-buttons .blog-public {
-  background-color: #fff;
-  color: #a21d21;
-  font-size:18px;
-  border-radius: 5px;
-  margin-left: 5px;
-  margin-top: 1px;
+.blog-card__title {
+  font-size: 1.15rem;
+  line-height: 1.35;
+  margin-bottom: .6rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
-.admin-buttons .blog-public .public, .admin-buttons .blog-public .not-public {
-  margin-left:10px;
+.blog-card__excerpt {
+  flex: 1;
+  font-size: .95rem;
+  color: var(--ghp-text);
+  margin-bottom: 1rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
-.admin-buttons .update-icon,
-.admin-buttons .delete-icon {
-  background-color: #fff;
-  color: #a21d21;
-  padding:7px;
-  font-size:28px;
-  border-radius: 5px;
-  margin-left: 5px;
-  margin-top: 1px;
-  cursor: pointer;
+.blog-card__more {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-weight: 700;
+  font-size: .9rem;
+  color: var(--ghp-red);
 }
-.hidden {
-  display: none;
+.blog-card__more svg {
+  transition: transform .2s ease;
 }
-/*mobile*/
-@media only screen and (max-width: 992px) {
-  .ghp-container {
-    height: 90%;
-  }
+.blog-card__button:hover .blog-card__more svg {
+  transform: translateX(4px);
 }
 </style>

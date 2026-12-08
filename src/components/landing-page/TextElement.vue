@@ -1,13 +1,14 @@
 <template>
   <div class="text-element">
-    <div class="text-element-title">
-      <div>
-        <span class="first-word">{{ textElementFirstWord }}</span>
-        {{ textElementTitle }}
-      </div>
-    </div>
-    <div class="text-element-text">
+    <h2 class="text-element__title ghp-title">
+      <span class="first-word">{{ textElementFirstWord }}</span>
+      {{ textElementTitle }}
+    </h2>
+    <div class="text-element__text ghp-lead">
       <slot />
+    </div>
+    <div v-if="$slots.action" class="text-element__action">
+      <slot name="action" />
     </div>
   </div>
 </template>
@@ -15,27 +16,23 @@
 <script>
 export default {
   name: "TextElement",
-  props: [
-      'textElementTitle',
-      'textElementFirstWord'
-  ]
+  props: ['textElementFirstWord', 'textElementTitle']
 }
 </script>
 
 <style scoped>
 .text-element {
-  margin-bottom: 50px;
+  max-width: 48rem;
+  margin-inline: auto;
+  text-align: center;
 }
-.first-word {
-  font-weight: 600;
-  color: #a21d21;
+.text-element__title {
+  margin-bottom: 1.5rem;
 }
-.text-element-title {
-  font-size: 2rem;
-  text-align: left;
+.text-element__text :deep(p:last-child) {
+  margin-bottom: 0;
 }
-.text-element-text {
-  margin-top: 20px;
-  text-align: left;
+.text-element__action {
+  margin-top: 2rem;
 }
 </style>

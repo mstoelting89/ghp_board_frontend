@@ -1,7 +1,11 @@
-import { loadJson } from './loadJson';
+import { loadJson, withBase } from './loadJson';
 
 export default {
-    getBlogPosts() {
-        return loadJson('data/blog.json');
+    async getBlogPosts() {
+        const posts = await loadJson('data/blog.json');
+        return posts.map((post) => ({
+            ...post,
+            blogImages: post.blogImages.map((image) => ({ ...image, url: withBase(image.url) })),
+        }));
     }
 }

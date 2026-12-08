@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Startet die Webseite lokal in Docker.
-#   ./start.sh        – produktionsnah (Build + nginx)  → http://localhost:8080
-#   ./start.sh dev    – Vite-Dev-Server mit Hot-Reload → http://localhost:5173
+#   ./start.sh        – produktionsnah (Build + nginx)
+#                       alter Stand → http://localhost:8080/   neue Seite → http://localhost:8080/site/rework/
+#   ./start.sh dev    – Vite-Dev-Server (neue Seite) mit Hot-Reload → http://localhost:5173/site/rework/
 #   ./start.sh stop   – alle Container stoppen
 #   ./start.sh logs   – Logs des produktionsnahen Containers anzeigen
 set -euo pipefail
@@ -15,7 +16,9 @@ fi
 case "${1:-prod}" in
   prod)
     docker compose --profile prod up --build -d
-    echo "Webseite läuft auf http://localhost:8080  (stoppen mit: ./start.sh stop)"
+    echo "Alter Stand:  http://localhost:8080/"
+    echo "Neue Seite:   http://localhost:8080/site/rework/"
+    echo "(stoppen mit: ./start.sh stop)"
     ;;
   dev)
     docker compose --profile dev up --build

@@ -14,6 +14,7 @@
  */
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, rmSync, chmodSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const exportDir = process.argv[2];
@@ -30,6 +31,24 @@ const read = (name) => JSON.parse(readFileSync(join(exportDir, name), 'utf8'));
 
 // "2020-02-20 00:00:00" -> "2020-02-20T00:00:00" (Safari kann das Format mit Leerzeichen nicht parsen)
 const toIso = (value) => (value ? value.replace(' ', 'T') : null);
+
+// YouTube-Einbettungen über die datenschutzfreundliche Domain ohne Tracking-Cookies laden
+const privacyFriendlyEmbeds = (html) => html.replace(/https:\/\/www\.youtube\.com\/embed\//g, 'https://www.youtube-nocookie.com/embed/');
+
+// Fotos auf max. 1600 px Kantenlänge verkleinern (nur macOS, nutzt das Bordmittel "sips")
+const MAX_IMAGE_SIZE = 1600;
+function shrinkImage(file) {
+  if (process.platform !== 'darwin') return;
+  try {
+    const info = execFileSync('sips', ['-g', 'pixelWidth', '-g', 'pixelHeight', file], { encoding: 'utf8' });
+    const [width, height] = [...info.matchAll(/pixel(?:Width|Height): (\d+)/g)].map((m) => Number(m[1]));
+    if (Math.max(width, height) > MAX_IMAGE_SIZE) {
+      execFileSync('sips', ['-Z', String(MAX_IMAGE_SIZE), '-s', 'formatOptions', '80', file], { stdio: 'ignore' });
+    }
+  } catch {
+    console.warn(`Bild konnte nicht verkleinert werden: ${file}`);
+  }
+}
 
 // absteigend nach Datum, bei gleichem Datum nach id (entspricht ORDER BY date DESC)
 const byDateDesc = (field) => (a, b) => (b[field] ?? '').localeCompare(a[field] ?? '') || a.id - b.id;
@@ -57,7 +76,7 @@ const blog = read('blog.json')
     id: entry.id,
     blogDate: toIso(entry.blog_date),
     blogTitle: entry.blog_title,
-    blogText: entry.blog_text,
+    blogText: privacyFriendlyEmbeds(entry.blog_text),
     blogAuthor: entry.blog_author,
     isPublic: true,
     blogImages: blogImageLinks
@@ -89,6 +108,7 @@ for (const location of usedImages) {
   const target = join(publicDir, location);
   copyFileSync(join(exportDir, location), target);
   chmodSync(target, 0o644); // Export-Dateien sind nur für den Besitzer lesbar – nginx braucht Leserechte
+  shrinkImage(target);
 }
 
 console.log(`Blog: ${blog.length} Einträge, Instrumente: ${instruments.length}, Bilder: ${usedImages.size}`);

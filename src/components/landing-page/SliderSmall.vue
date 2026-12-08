@@ -1,16 +1,9 @@
 <template>
-  <div class="slider">
-    <div class="row header-title align-items-center">
-      <div class="col-4 col-md-4 col-lg-4 logo-align">
-        <img src="@/assets/images/BilderLars/1548x1026.png">
-      </div>
-      <div class="col-12 col-md-12 col-lg-8">
-        <div class="page-header">
-          <h1>{{ sliderSmallTitle }}</h1>
-        </div>
-      </div>
+  <section class="page-hero">
+    <div class="ghp-container">
+      <h1 class="page-hero__title">{{ sliderSmallTitle }}</h1>
     </div>
-  </div>
+  </section>
 </template>
 
 <script>
@@ -23,44 +16,22 @@ export default {
 </script>
 
 <style scoped>
-.slider {
-  height: 50vh;
-  background-image: url("@/assets/images/background-img-min-min(1).jpeg");
+.page-hero {
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(16rem, 38vh, 24rem);
+  padding-block: 7rem 2.5rem;
+  background-image:
+    linear-gradient(0deg, rgba(0, 0, 0, .65) 0%, rgba(0, 0, 0, .2) 70%),
+    url("@/assets/images/background-img-min-min(1).jpeg");
   background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center 50%;
-  position: relative;
-}
-.header-title {
-  position: absolute;
-  left: 6vw;
-  background-color: rgba(255,255,255,.8);
-  padding: 1rem 3rem 3rem 1rem;
-  min-width: 60vw;
-  max-width: 60vw;
-  display: flex;
-  border-radius: 5px;
+  background-position: center 45%;
   text-align: left;
-  top: 15vh;
 }
-.logo-align {
-  margin: 0 auto;
-  display: flex;
-  justify-content: center;
-}
-.logo-align img {
-  height: 20vh;
-}
-
-/*mobile*/
-@media only screen and (max-width: 428px) {
-  .header-title {
-    min-width: 90vw;
-    max-width: 90vw;
-  }
-
-  .slider {
-    height: 55vh;
-  }
+.page-hero__title {
+  color: #fff;
+  font-size: clamp(2rem, 1.3rem + 2.5vw, 3.25rem);
+  margin: 0;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, .35);
 }
 </style>

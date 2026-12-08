@@ -2,11 +2,20 @@
 
 Statische Vue-3-Seite (Vite). Blog und Instrumente kommen aus JSON-Dateien in `public/data/`; ein Backend gibt es nicht mehr.
 
+## Zwei Stände parallel
+
+| URL | Inhalt | Quellcode |
+|-----|--------|-----------|
+| `/` | bisherige Seite (eingefroren, Commit `e92a3aa`) | `legacy/` |
+| `/site/rework/` | überarbeitete Seite (Testversion, `noindex`) | `src/` |
+
+`npm run build` baut beide in ein gemeinsames `dist/`. Zum Livegang der neuen Seite siehe `legacy/README.md`.
+
 ## Lokal starten (Docker)
 
 ```bash
-./start.sh          # produktionsnah: Build + nginx → http://localhost:8080
-./start.sh dev      # Vite-Dev-Server mit Hot-Reload → http://localhost:5173
+./start.sh          # produktionsnah: Build + nginx → http://localhost:8080/ und http://localhost:8080/site/rework/
+./start.sh dev      # Vite-Dev-Server mit Hot-Reload → http://localhost:5173/site/rework/
 ./start.sh stop     # Container stoppen
 ./start.sh logs     # Logs des nginx-Containers
 ```
@@ -15,9 +24,10 @@ Statische Vue-3-Seite (Vite). Blog und Instrumente kommen aus JSON-Dateien in `p
 
 ```bash
 npm install
-npm run dev         # Dev-Server
-npm run build       # Produktions-Build → dist/
-npm run preview     # gebauten Stand lokal ansehen
+npm run dev         # Dev-Server der neuen Seite (/site/rework/)
+npm run dev:legacy  # Dev-Server des alten Stands (Port 5174)
+npm run build       # Produktions-Build beider Stände → dist/
+npm run preview     # gebaute neue Seite ansehen (beide Stände zusammen: ./start.sh)
 npm run lint        # ESLint
 ```
 
@@ -37,4 +47,11 @@ Der Roh-Export enthält personenbezogene Daten (Nutzer, Tokens) und gehört nich
 
 ## Deployment
 
-`../bin/live-deploy.sh` baut die Seite und kopiert `dist/` per `scp` auf den VPS. Der Webserver dort muss unbekannte Pfade auf `index.html` umleiten (SPA-Fallback, siehe `nginx.conf`).
+`../bin/live-deploy.sh` baut beide Stände und kopiert `dist/` per `scp` auf den VPS. Der Webserver braucht **zwei** SPA-Fallbacks (siehe `nginx.conf`):
+
+```nginx
+location /site/rework/ { try_files $uri $uri/ /site/rework/index.html; }
+location /             { try_files $uri $uri/ /index.html; }
+```
+
+Für Apache liegt unter `dist/site/rework/.htaccess` bereits eine passende Regel (benötigt `AllowOverride` und `mod_rewrite`).

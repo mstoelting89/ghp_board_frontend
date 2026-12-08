@@ -8,3 +8,12 @@ export async function loadJson(path) {
     }
     return response.json();
 }
+
+/**
+ * Bildpfade in den Daten sind absolut ("/upload/images/…").
+ * Läuft die Seite unter einem Unterpfad (z. B. /site/rework/), wird dieser vorangestellt.
+ */
+export function withBase(url) {
+    if (!url || !url.startsWith('/')) return url;
+    return import.meta.env.BASE_URL + url.slice(1);
+}
