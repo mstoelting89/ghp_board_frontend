@@ -9,9 +9,6 @@
         </div>
       </div>
     </div>
-    <a href="#willkommen" class="hero__scroll" aria-label="Weiter nach unten">
-      <span></span>
-    </a>
   </section>
 </template>
 
@@ -64,32 +61,6 @@ export default {
   color: var(--ghp-text);
   margin: 0;
 }
-.hero__scroll {
-  position: absolute;
-  left: 50%;
-  bottom: 1.75rem;
-  width: 1.75rem;
-  height: 2.75rem;
-  margin-left: -.875rem;
-  border: 2px solid rgba(255, 255, 255, .85);
-  border-radius: 999px;
-}
-.hero__scroll span {
-  position: absolute;
-  left: 50%;
-  top: .5rem;
-  width: 4px;
-  height: .55rem;
-  margin-left: -2px;
-  border-radius: 2px;
-  background: #fff;
-  animation: scroll-cue 1.8s ease-in-out infinite;
-}
-@keyframes scroll-cue {
-  0% { opacity: 0; transform: translateY(0); }
-  30% { opacity: 1; }
-  100% { opacity: 0; transform: translateY(.9rem); }
-}
 
 @media (max-width: 767.98px) {
   .hero__card {
@@ -99,8 +70,5 @@ export default {
   .hero__logo {
     width: min(14rem, 70%);
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero__scroll span { animation: none; }
 }
 </style>

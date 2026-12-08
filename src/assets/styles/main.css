@@ -1,0 +1,275 @@
+/* ==========================================================================
+   Globale Gestaltung – Guitar Hearts Project
+   ========================================================================== */
+
+:root {
+  --ghp-red: #a21d21;
+  --ghp-red-dark: #7d1619;
+  --ghp-red-soft: #f6e8e8;
+  --ghp-ink: #1f2328;
+  --ghp-text: #3a4048;
+  --ghp-muted: #6b7280;
+  --ghp-surface: #ffffff;
+  --ghp-surface-alt: #f7f5f3;
+  --ghp-border: #e6e1dc;
+  --ghp-radius: 14px;
+  --ghp-radius-sm: 8px;
+  --ghp-shadow: 0 1px 2px rgba(17, 24, 39, .06), 0 8px 24px rgba(17, 24, 39, .08);
+  --ghp-shadow-hover: 0 2px 4px rgba(17, 24, 39, .08), 0 16px 40px rgba(17, 24, 39, .14);
+  --ghp-container: 1200px;
+  --ghp-gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --ghp-section-space: clamp(3.5rem, 7vw, 7rem);
+  --ghp-font: "Open Sans Variable", "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Bootstrap an die Markenfarbe anpassen */
+  --bs-body-font-family: var(--ghp-font);
+  --bs-body-color: var(--ghp-text);
+  --bs-link-color: var(--ghp-red);
+  --bs-link-color-rgb: 162, 29, 33;
+  --bs-link-hover-color: var(--ghp-red-dark);
+  --bs-link-hover-color-rgb: 125, 22, 25;
+}
+
+/* Fließende Grundschrift: 16px auf dem Smartphone, bis 19px auf großen Bildschirmen.
+   Alle rem-Werte (auch die von Bootstrap) wachsen mit. */
+html {
+  font-size: clamp(1rem, 0.85rem + 0.4vw, 1.1875rem);
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  /* verhindert horizontales Scrollen durch einfliegende Elemente, ohne position: sticky zu brechen */
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--ghp-font);
+  color: var(--ghp-text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5 {
+  color: var(--ghp-ink);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: var(--ghp-red);
+  text-underline-offset: .2em;
+}
+a:hover {
+  color: var(--ghp-red-dark);
+}
+
+img {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(162, 29, 33, .45);
+  outline-offset: 3px;
+}
+
+/* --- Layout-Bausteine ---------------------------------------------------- */
+
+.ghp-container {
+  width: 100%;
+  max-width: calc(var(--ghp-container) + 2 * var(--ghp-gutter));
+  margin-inline: auto;
+  padding-inline: var(--ghp-gutter);
+}
+
+.ghp-section {
+  padding-block: var(--ghp-section-space);
+}
+
+.ghp-section--alt {
+  background-color: var(--ghp-surface-alt);
+}
+
+.ghp-section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.ghp-eyebrow {
+  display: block;
+  color: var(--ghp-red);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  margin-bottom: .5rem;
+}
+
+.ghp-title {
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+  margin: 0;
+}
+
+.ghp-title .first-word,
+.first-word {
+  color: var(--ghp-red);
+}
+
+.ghp-lead {
+  font-size: 1.125rem;
+  color: var(--ghp-text);
+}
+
+/* --- Buttons ------------------------------------------------------------- */
+
+.ghp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .7em 1.4em;
+  border: 2px solid var(--ghp-red);
+  border-radius: 999px;
+  background: var(--ghp-red);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.ghp-btn:hover {
+  background: var(--ghp-red-dark);
+  border-color: var(--ghp-red-dark);
+  color: #fff;
+}
+.ghp-btn:active {
+  transform: translateY(1px);
+}
+.ghp-btn--outline {
+  background: transparent;
+  color: var(--ghp-red);
+}
+.ghp-btn--outline:hover {
+  background: var(--ghp-red);
+  color: #fff;
+}
+
+/* runde Pfeil-Buttons für die horizontalen Listen */
+.ghp-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--ghp-border);
+  background: var(--ghp-surface);
+  color: var(--ghp-ink);
+  box-shadow: var(--ghp-shadow);
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, opacity .2s ease;
+}
+.ghp-icon-btn:hover:not(:disabled) {
+  background: var(--ghp-red);
+  border-color: var(--ghp-red);
+  color: #fff;
+}
+.ghp-icon-btn:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+/* --- Horizontale Karten-Liste (Blog, Instrumente) ------------------------ */
+
+.ghp-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(80vw, 22rem);
+  gap: clamp(1rem, 2vw, 1.75rem);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--ghp-gutter);
+  padding: .5rem var(--ghp-gutter) 1.75rem;
+  margin-inline: calc(-1 * var(--ghp-gutter));
+  scrollbar-width: thin;
+  scrollbar-color: rgba(162, 29, 33, .5) transparent;
+}
+.ghp-track > * {
+  scroll-snap-align: start;
+}
+
+/* --- Bootstrap-Modals im Seitenstil -------------------------------------- */
+
+.modal-content {
+  border: 0;
+  border-radius: var(--ghp-radius);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .3);
+  overflow: hidden;
+}
+.modal-backdrop.show {
+  opacity: .7;
+}
+
+/* --- Einblenden beim Scrollen (siehe directives/reveal.js) --------------- */
+
+.reveal {
+  opacity: 0;
+  transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1);
+  will-change: opacity, transform;
+}
+.reveal--up { transform: translateY(32px); }
+.reveal--left { transform: translateX(-48px); }
+.reveal--right { transform: translateX(48px); }
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal,
+  .reveal--up,
+  .reveal--left,
+  .reveal--right {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* --- Rechtstexte (Satzung, Impressum) ------------------------------------ */
+
+.legal {
+  max-width: calc(46rem + 2 * var(--ghp-gutter));
+  text-align: left;
+}
+.legal h2 {
+  font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem);
+  margin: 2.5rem 0 1rem;
+}
+.legal h2:first-child {
+  margin-top: 0;
+}
+.legal h3 {
+  font-size: 1.1rem;
+  margin: 2rem 0 .75rem;
+}
+.legal ol,
+.legal ul {
+  padding-left: 1.4rem;
+}
+.legal li {
+  margin-bottom: .6rem;
+}
+.legal li::marker {
+  color: var(--ghp-red);
+  font-weight: 700;
+}
